@@ -1,353 +1,467 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolio profesional de Luis Fernando López Robles, enfocado en ingeniería, tecnología y soluciones industriales.">
+    <meta name="description" content="Portafolio de Luis Fernando López Robles: proyectos de programación, bases de datos, redes y servidores.">
     <title>Luis Fernando López Robles | Portafolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --fondo: #0b1120;
-            --superficie: #121c2e;
-            --texto: #edf2f7;
-            --secundario: #a4b2c7;
-            --acento: #55d6be;
-            --borde: #28364b;
+            --fondo: #070b16;
+            --fondo-2: #0c1222;
+            --superficie: #111a2e;
+            --superficie-2: #16223b;
+            --borde: #22314f;
+            --borde-claro: #2f4470;
+            --texto: #eef2f8;
+            --secundario: #a9b6cc;
+            --tenue: #8593ab;
+            --acento: #2ee6c5;
+            --acento-2: #7c8cff;
+            --ambar: #ffc163;
+            --rosa: #5aa9ff;
+            --naranja: #ff9a3d;
+            --cta: linear-gradient(120deg, #ffc163 0%, #ff8a3d 100%);
+            --degradado: linear-gradient(120deg, #2ee6c5 0%, #7c8cff 100%);
+            --radio: 16px;
+            --sombra: 0 18px 50px -20px rgba(0, 0, 0, 0.7);
+            --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 85px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
         body {
             background: var(--fondo);
             color: var(--texto);
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: "Inter", Arial, Helvetica, sans-serif;
             line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        a {
-            color: var(--acento);
-            text-decoration: none;
+        img { max-width: 100%; display: block; }
+        a { color: var(--acento); text-decoration: none; }
+        .contenedor { width: min(1140px, 90%); margin: 0 auto; }
+
+        /* Fondo decorativo */
+        .fondo-deco {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background:
+                radial-gradient(600px 400px at 85% -5%, rgba(124, 140, 255, 0.18), transparent 70%),
+                radial-gradient(500px 380px at 5% 15%, rgba(46, 230, 197, 0.12), transparent 70%),
+                var(--fondo);
+        }
+        .fondo-deco::after {
+            content: ""; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, black 0%, transparent 75%);
+            -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 75%);
         }
 
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .contenedor {
-            width: min(1080px, 90%);
-            margin: auto;
-        }
-
+        /* Navegación */
         header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(11, 17, 32, 0.95);
-            border-bottom: 1px solid var(--borde);
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(7, 11, 22, 0.72);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(34, 49, 79, 0.7);
         }
-
-        nav {
-            min-height: 72px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
+        nav { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .logo { display: flex; align-items: center; gap: 10px; color: var(--texto); font-weight: 700; }
+        .logo-marca {
+            width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+            background: var(--degradado); color: #06121a; font-weight: 800; font-size: 0.85rem;
         }
-
-        .logo {
-            color: var(--texto);
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-
-        .menu {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            font-size: 0.9rem;
-        }
-
+        .menu { display: flex; flex-wrap: wrap; gap: 6px; }
         .menu a {
-            color: var(--secundario);
+            color: var(--secundario); font-size: 0.9rem; font-weight: 500;
+            padding: 6px 12px; border-radius: 8px; transition: color 0.2s, background 0.2s;
         }
+        .menu a:hover, .menu a.activo { color: var(--texto); background: var(--superficie-2); }
 
-        .hero {
-            min-height: 480px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 70px;
-            padding-bottom: 70px;
+        /* Hero */
+        .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; padding: 96px 0 88px; }
+        .pastilla {
+            display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+            border: 1px solid var(--borde-claro); border-radius: 999px;
+            background: rgba(22, 34, 59, 0.6); color: var(--secundario); font-size: 0.82rem; font-weight: 500;
         }
-
-        .etiqueta {
-            color: var(--acento);
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-        }
-
-        h1 {
-            font-size: clamp(2.4rem, 6vw, 4.5rem);
-            line-height: 1.12;
-            margin: 18px 0;
-            max-width: 850px;
-        }
-
-        .hero p {
-            max-width: 680px;
-            color: var(--secundario);
-            font-size: 1.1rem;
-        }
-
+        .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 4px rgba(46, 230, 197, 0.18); }
+        h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.04; letter-spacing: -1.5px; font-weight: 800; margin: 22px 0 20px; }
+        .grad { background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero p.lead { max-width: 560px; color: var(--secundario); font-size: 1.12rem; }
+        .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
         .boton {
-            display: inline-block;
-            margin-top: 26px;
-            padding: 11px 19px;
-            background: var(--acento);
-            color: #07151a;
-            font-weight: bold;
-            border-radius: 7px;
+            display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px;
+            font-weight: 600; font-size: 0.95rem; transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
         }
+        .boton-primario { background: var(--cta); color: #1a0d02; box-shadow: 0 10px 30px -10px rgba(255, 154, 61, 0.65); }
+        .boton-secundario { border: 1px solid var(--borde-claro); color: var(--texto); background: rgba(22, 34, 59, 0.5); }
+        .boton:hover { transform: translateY(-2px); }
+        .boton-secundario:hover { background: var(--superficie-2); }
 
-        section {
-            padding: 70px 0;
-            border-top: 1px solid var(--borde);
+        .terminal {
+            background: linear-gradient(180deg, #0f1729, #0b1222);
+            border: 1px solid var(--borde-claro); border-radius: var(--radio);
+            box-shadow: var(--sombra), 0 0 0 1px rgba(124, 140, 255, 0.08);
+            overflow: hidden; font-family: var(--mono); font-size: 0.86rem;
         }
-
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 12px;
+        .terminal-barra {
+            display: flex; align-items: center; gap: 7px; padding: 12px 16px;
+            border-bottom: 1px solid var(--borde); background: rgba(22, 34, 59, 0.6);
         }
+        .terminal-barra i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+        .terminal-barra span { margin-left: 10px; color: var(--tenue); font-size: 0.78rem; }
+        .terminal-cuerpo { padding: 20px 22px; line-height: 1.9; }
+        .prompt { color: var(--acento); }
+        .salida { color: var(--secundario); padding-left: 14px; }
+        .clave { color: var(--acento-2); }
+        .cursor { display: inline-block; width: 8px; height: 1em; background: var(--acento); vertical-align: -2px; animation: parpadeo 1.1s steps(1) infinite; }
+        @keyframes parpadeo { 50% { opacity: 0; } }
 
-        .introduccion {
-            color: var(--secundario);
-            max-width: 700px;
-            margin-bottom: 28px;
-        }
+        .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -24px; padding-bottom: 40px; }
+        .cifra { background: rgba(17, 26, 46, 0.7); border: 1px solid var(--borde); border-radius: 14px; padding: 18px 20px; }
+        .cifra strong { display: block; font-size: 1.9rem; font-weight: 800; line-height: 1.2; }
+        .cifra span { color: var(--secundario); font-size: 0.95rem; }
 
-        .tarjetas {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-        }
+        /* Secciones */
+        section { padding: 96px 0; }
+        .seccion-titulo { margin-bottom: 40px; max-width: 720px; }
+        .kicker { font-family: var(--mono); color: var(--acento); font-size: 0.82rem; letter-spacing: 1px; }
+        h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -0.8px; line-height: 1.15; margin: 8px 0 12px; }
+        .seccion-titulo p { color: var(--secundario); font-size: 1.05rem; }
 
+        .tarjetas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
         .tarjeta {
-            background: var(--superficie);
-            border: 1px solid var(--borde);
-            border-radius: 12px;
-            padding: 24px;
+            position: relative;
+            background: linear-gradient(180deg, var(--superficie), var(--fondo-2));
+            border: 1px solid var(--borde); border-radius: var(--radio); padding: 28px;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+        .tarjeta:hover { border-color: var(--borde-claro); transform: translateY(-3px); box-shadow: var(--sombra); }
+        .tarjeta h3 { font-size: 1.18rem; line-height: 1.35; margin-bottom: 10px; }
+        .tarjeta p { color: var(--secundario); }
+
+        .icono {
+            width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+            background: rgba(46, 230, 197, 0.1); border: 1px solid rgba(46, 230, 197, 0.25); color: var(--acento);
+        }
+        .icono.violeta { background: rgba(124, 140, 255, 0.1); border-color: rgba(124, 140, 255, 0.3); color: var(--acento-2); }
+        .icono svg { width: 22px; height: 22px; }
+
+        /* Educación */
+        .linea { position: relative; display: grid; gap: 22px; padding-left: 34px; }
+        .linea::before {
+            content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px;
+            background: linear-gradient(var(--acento), var(--acento-2)); opacity: 0.5;
+        }
+        .linea .tarjeta::before {
+            content: ""; position: absolute; left: -32px; top: 34px; width: 14px; height: 14px;
+            border-radius: 50%; background: var(--fondo); border: 3px solid var(--acento);
+        }
+        .linea .tarjeta:nth-child(2)::before { border-color: var(--acento-2); }
+
+        /* Habilidades */
+        .grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        .grupo h3 { display: flex; align-items: center; gap: 10px; font-size: 1.02rem; margin-bottom: 16px; }
+        .grupo h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--color, var(--acento)); }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            font-size: 0.92rem; padding: 6px 12px; border-radius: 8px;
+            border: 1px solid var(--borde-claro); background: rgba(22, 34, 59, 0.7); color: var(--texto);
+        }
+        .nota { margin-top: 26px; color: var(--tenue); font-size: 0.92rem; border-left: 3px solid var(--ambar); padding-left: 14px; }
+
+        /* Proyectos */
+        .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .filtro {
+            font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--secundario);
+            background: transparent; border: 1px solid var(--borde-claro);
+            padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+        }
+        .filtro:hover { color: var(--texto); border-color: var(--acento); }
+        .filtro.activo { background: var(--degradado); border-color: transparent; color: #06121a; }
+
+        .proyectos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        .proyecto { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+        .proyecto.oculto { display: none; }
+        .proyecto-img { position: relative; height: 190px; overflow: hidden; background: #ffffff; border-bottom: 1px solid var(--borde); }
+        .proyecto-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s ease; }
+        .proyecto:hover .proyecto-img img { transform: scale(1.05); }
+        .area {
+            position: absolute; top: 12px; left: 12px; font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 0.6px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px;
+            background: rgba(7, 11, 22, 0.88); color: var(--color, var(--acento)); border: 1px solid currentColor;
+        }
+        .proyecto-cuerpo { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+        .materia { color: var(--tenue); font-size: 0.9rem; font-weight: 500; margin-bottom: 6px; }
+        .proyecto p.desc { font-size: 1rem; }
+        .etiqueta-estado {
+            display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+            background: rgba(255, 193, 99, 0.12); color: var(--ambar); border: 1px solid rgba(255, 193, 99, 0.35);
+            margin-bottom: 10px; width: fit-content;
+        }
+        .etiqueta-estado.ok { background: rgba(46, 230, 197, 0.1); color: var(--acento); border-color: rgba(46, 230, 197, 0.35); }
+        .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+        .etiquetas span {
+            font-family: var(--mono); font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;
+            background: var(--superficie-2); color: var(--secundario);
+        }
+        .enlace { margin-top: auto; padding-top: 18px; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px; }
+        .enlace svg { width: 16px; height: 16px; transition: transform 0.2s; }
+        .enlace:hover svg { transform: translateX(3px); }
+        .sin-enlace { margin-top: auto; padding-top: 18px; color: var(--tenue); font-size: 0.85rem; }
+
+        /* Blog */
+        .articulo { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; padding: 36px; }
+        .articulo-cabecera h3 { font-size: 1.6rem; letter-spacing: -0.4px; margin: 10px 0 12px; }
+        .articulo-cabecera img { border-radius: 12px; border: 1px solid var(--borde); margin-top: 24px; }
+        .pasos { list-style: none; counter-reset: paso; display: grid; gap: 22px; }
+        .pasos li { counter-increment: paso; position: relative; padding-left: 52px; }
+        .pasos li::before {
+            content: counter(paso, decimal-leading-zero); position: absolute; left: 0; top: 2px;
+            width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+            font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--acento);
+            background: rgba(46, 230, 197, 0.08); border: 1px solid rgba(46, 230, 197, 0.3);
+        }
+        .pasos h4 { font-size: 1.02rem; margin-bottom: 4px; }
+        .pasos p { color: var(--secundario); font-size: 1rem; }
+
+        /* Pie */
+        footer { border-top: 1px solid var(--borde); padding: 40px 0; }
+        .pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: var(--tenue); font-size: 0.9rem; }
+        .pie a { display: inline-flex; align-items: center; gap: 8px; color: var(--secundario); }
+        .pie a:hover { color: var(--texto); }
+        .pie svg { width: 18px; height: 18px; }
+
+        /* Animación de entrada */
+        .js .revelar { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js .revelar.visible { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .js .revelar { opacity: 1; transform: none; transition: none; }
+            .cursor { animation: none; }
         }
 
-        .tarjeta h3 {
-            margin-bottom: 10px;
-            font-size: 1.2rem;
+        /* Responsivo */
+        @media (max-width: 980px) {
+            .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 64px; }
+            .proyectos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .articulo { grid-template-columns: 1fr; }
+            .cifras { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
         }
-
-        .tarjeta p,
-        .tarjeta li {
-            color: var(--secundario);
-        }
-
-        .tarjeta ul {
-            padding-left: 20px;
-        }
-
-        .habilidades {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .habilidad {
-            padding: 9px 15px;
-            border: 1px solid var(--borde);
-            border-radius: 7px;
-            background: var(--superficie);
-        }
-
-        .pendiente {
-            color: var(--acento);
-            font-size: 0.85rem;
-            margin-top: 14px;
-        }
-
-        footer {
-            padding: 28px 0;
-            text-align: center;
-            color: var(--secundario);
-            border-top: 1px solid var(--borde);
-            font-size: 0.9rem;
-        }
-
         @media (max-width: 650px) {
-            nav {
-                align-items: flex-start;
-                flex-direction: column;
-                padding: 16px 0;
-            }
+            nav { flex-direction: column; align-items: flex-start; padding: 14px 0; gap: 8px; }
+            .menu a { padding: 4px 8px; }
+            .tarjetas, .proyectos, .grupos { grid-template-columns: 1fr; }
+            section { padding: 72px 0; }
+            .articulo { padding: 24px; }
+        }
 
-            .menu {
-                gap: 12px;
-            }
+        /* Puesto */
+        .puesto {
+            display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px;
+            font-size: 1.15rem; font-weight: 600; color: var(--texto);
+        }
+        .puesto small { font-family: var(--mono); font-size: 0.78rem; color: var(--tenue); font-weight: 400; }
 
-            .tarjetas {
-                grid-template-columns: 1fr;
-            }
+        .tarjetas-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-            .hero {
-                min-height: 400px;
-            }
+        .destacadas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; align-items: center; }
+        .destacadas > span:first-child { color: var(--secundario); font-size: 0.95rem; margin-right: 4px; }
+        .chip-top {
+            font-weight: 700; padding: 8px 16px; border-radius: 10px;
+            background: var(--degradado); color: #06121a; font-size: 0.92rem;
+        }
+
+        .sociales { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+        .social { padding: 22px; }
+        .social h3 { font-size: 1rem; margin-bottom: 6px; }
+        .social p { font-size: 1rem; }
+        .subtitulo { font-size: 1.25rem; margin: 46px 0 6px; }
+
+        .proyectos-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .proyectos-2 .proyecto-img { height: 240px; }
+
+        /* Pestañas del blog */
+        .pestanas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+        .entrada { display: none; }
+        .entrada.activa { display: grid; }
+        .galeria { display: grid; gap: 14px; margin-top: 22px; }
+        .galeria img { border-radius: 12px; border: 1px solid var(--borde); background: #fff; }
+        .galeria figcaption { color: var(--tenue); font-size: 0.82rem; margin-top: 6px; }
+        .pasos code {
+            font-family: var(--mono); font-size: 0.82rem; background: var(--superficie-2);
+            padding: 1px 6px; border-radius: 5px; color: var(--texto);
+        }
+
+        /* Contacto */
+        .contacto {
+            text-align: center; padding: 56px 32px;
+            background:
+                radial-gradient(500px 220px at 50% 0%, rgba(255, 154, 61, 0.14), transparent 70%),
+                linear-gradient(180deg, var(--superficie), var(--fondo-2));
+        }
+        .contacto h2 { margin-top: 10px; }
+        .contacto p { max-width: 600px; margin: 0 auto; font-size: 1.08rem; }
+        .contacto .acciones { justify-content: center; }
+        .correo { display: block; margin-top: 18px; font-family: var(--mono); color: var(--secundario); font-size: 0.95rem; }
+        .boton svg { width: 18px; height: 18px; }
+
+        @media (max-width: 980px) {
+            .tarjetas-3, .proyectos-2 { grid-template-columns: 1fr 1fr; }
+            .sociales { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 650px) {
+            .tarjetas-3, .proyectos-2, .sociales { grid-template-columns: 1fr; }
         }
     </style>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
+    <div class="fondo-deco" aria-hidden="true"></div>
+
     <header>
         <nav class="contenedor">
-            <a class="logo" href="#inicio">LF · Portafolio</a>
-
+            <a class="logo" href="#inicio"><span class="logo-marca">LF</span> López Robles</a>
             <div class="menu">
-                <a href="#perfil">Perfil</a>
-                <a href="#educacion">Educación</a>
-                <a href="#habilidades">Habilidades</a>
+                <a href="#perfil">Sobre mí</a>
                 <a href="#proyectos">Proyectos</a>
                 <a href="#blog">Blog</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#educacion">Educación</a>
+                <a href="#contacto">Contacto</a>
             </div>
         </nav>
     </header>
 
     <main>
-        <section class="hero contenedor" id="inicio">
-            <span class="etiqueta">Ingeniería · Tecnología · Industria</span>
+        <section class="contenedor hero" id="inicio">
+            <div>
+                <span class="pastilla"><span class="punto"></span> Ingeniería · Tecnología · Industria</span>
+                <h1>Luis Fernando<br><span class="grad">López Robles</span></h1>
+                <p class="puesto">Ingeniero de sistemas industriales <small>// puesto al que aspiro</small></p>
+                <p class="lead">
+                    Más de 10 años en manufactura automotriz, ahora con formación
+                    en sistemas de información. Uno los dos mundos para desarrollar
+                    software, bases de datos e infraestructura que resuelvan
+                    problemas reales de la planta.
+                </p>
+                <div class="acciones">
+                    <a class="boton boton-primario" href="#proyectos">Ver proyectos</a>
+                    <a class="boton boton-secundario" href="#contacto">Contáctame</a>
+                    <a class="boton boton-secundario" href="https://github.com/luisfdo77" target="_blank" rel="noopener">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
 
-            <h1>Luis Fernando<br>López Robles</h1>
-
-            <p>
-                Orientado a crear y dirigir una empresa de soluciones
-                tecnológicas e industriales, integrando conocimientos
-                de ingeniería, programación y gestión de sistemas.
-            </p>
-
-            <a class="boton" href="#proyectos">Explorar proyectos</a>
+            <div class="terminal" aria-hidden="true">
+                <div class="terminal-barra">
+                    <i style="background:#ff6b6b"></i><i style="background:#ffc163"></i><i style="background:#2ee6c5"></i>
+                    <span>luis@portafolio: ~</span>
+                </div>
+                <div class="terminal-cuerpo">
+                    <div><span class="prompt">$</span> whoami</div>
+                    <div class="salida">Luis Fernando López Robles</div>
+                    <div><span class="prompt">$</span> cat carrera.txt</div>
+                    <div class="salida">Ing. en Sistemas de Información · UNISON</div>
+                    <div><span class="prompt">$</span> cat puesto.txt</div>
+                    <div class="salida">Ingeniero de sistemas industriales</div>
+                    <div><span class="prompt">$</span> ls areas/</div>
+                    <div class="salida"><span class="clave">programacion/</span> &nbsp;<span class="clave">bases-de-datos/</span></div>
+                    <div class="salida"><span class="clave">redes/</span> &nbsp;<span class="clave">servidores/</span></div>
+                    <div><span class="prompt">$</span> <span class="cursor"></span></div>
+                </div>
+            </div>
         </section>
+
+        <div class="contenedor cifras revelar">
+            <div class="cifra"><strong class="grad">10+</strong><span>años en manufactura automotriz</span></div>
+            <div class="cifra"><strong class="grad">2</strong><span>repositorios publicados en GitHub</span></div>
+            <div class="cifra"><strong class="grad">3</strong><span>lenguajes: Java, C# y SQL</span></div>
+            <div class="cifra"><strong class="grad">4</strong><span>proyectos documentados en el blog</span></div>
+        </div>
 
         <section id="perfil">
             <div class="contenedor">
-                <h2>Perfil profesional</h2>
-
-                <p class="introduccion">
-                    Mi formación en ingeniería y mi interés por la
-                    tecnología están orientados al desarrollo de
-                    soluciones que respondan a necesidades reales de
-                    las organizaciones y los procesos industriales.
-                </p>
-
-                <div class="tarjetas">
-                    <article class="tarjeta">
+                <div class="seccion-titulo revelar">
+                    <span class="kicker">// 01 · perfil</span>
+                    <h2>Sobre mí</h2>
+                    <p>
+                        Mi formación en ingeniería y mi interés por la
+                        tecnología están orientados al desarrollo de
+                        soluciones que respondan a necesidades reales de
+                        las organizaciones y los procesos industriales.
+                    </p>
+                </div>
+                <div class="tarjetas tarjetas-3">
+                    <article class="tarjeta revelar">
+                        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+                        <h3>¿Quién soy?</h3>
+                        <p>Soy ingeniero de manufactura con más de 10 años de experiencia en la industria automotriz y estudiante de Ingeniería en Sistemas de Información en la Universidad de Sonora. Me interesa aplicar el software y el análisis de datos a los procesos de manufactura.</p>
+                    </article>
+                    <article class="tarjeta revelar">
+                        <div class="icono violeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+                        <h3>¿Qué puedo hacer?</h3>
+                        <p>Desarrollar aplicaciones de escritorio en Java y C# conectadas a bases de datos, diseñar bases de datos relacionales, configurar redes con VLANs y listas de acceso, y administrar servidores Windows y Linux. También coordinar equipos y proyectos de ingeniería.</p>
+                    </article>
+                    <article class="tarjeta revelar">
+                        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
                         <h3>Objetivo profesional</h3>
-                        <p>
-                            Crear y dirigir una empresa dedicada a
-                            desarrollar soluciones tecnológicas e
-                            industriales.
-                        </p>
-                    </article>
-
-                    <article class="tarjeta">
-                        <h3>Áreas de interés</h3>
-                        <p>
-                            Desarrollo de software, administración de
-                            bases de datos y aplicación de tecnología
-                            a procesos empresariales e industriales.
-                        </p>
+                        <p>Crear y dirigir una empresa dedicada a desarrollar soluciones tecnológicas e industriales.</p>
                     </article>
                 </div>
-            </div>
-        </section>
-
-        <section id="educacion">
-            <div class="contenedor">
-                <h2>Educación</h2>
-                <p class="introduccion">
-                    Formación académica en ingeniería y sistemas.
-                </p>
-
-                <div class="tarjetas">
-                    <article class="tarjeta">
-                        <h3>Ingeniería Industrial y de Sistemas</h3>
-                        <p>
-                            Formación orientada a sistemas, procesos
-                            y operaciones industriales.
-                        </p>
-                    </article>
-
-                    <article class="tarjeta">
-                        <h3>Ingeniería en Sistemas de Información</h3>
-                        <p>
-                            Formación relacionada con sistemas de
-                            información y tecnologías computacionales.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="habilidades">
-            <div class="contenedor">
-                <h2>Habilidades técnicas</h2>
-                <p class="introduccion">
-                    Tecnologías utilizadas en mi formación y en
-                    mis proyectos académicos.
-                </p>
-
-                <div class="habilidades">
-                    <span class="habilidad">Java</span>
-                    <span class="habilidad">C#</span>
-                    <span class="habilidad">SQL</span>
-                </div>
-
-                <p class="introduccion" style="margin-top: 24px;">
-                    Habilidades sociales y otros conocimientos:
-                    completar con las competencias que pueda
-                    acreditar mediante formación o experiencia.
-                </p>
             </div>
         </section>
 
         <section id="proyectos">
             <div class="contenedor">
-                <h2>Proyectos</h2>
-                <p class="introduccion">
-                    Trabajos académicos y desarrollos relacionados
-                    con programación y administración de datos.
-                </p>
+                <div class="seccion-titulo revelar">
+                    <span class="kicker">// 02 · proyectos</span>
+                    <h2>Proyectos</h2>
+                    <p>Repositorios en GitHub de los proyectos de programación. Los trabajos de bases de datos, redes y servidores están documentados en el blog.</p>
+                </div>
 
-                <div class="tarjetas">
-                    <article class="tarjeta">
-                        <h3>Actualización de un sistema para administrar bases de datos</h3>
-                        <p>
-                            Proyecto académico enfocado en la
-                            actualización de un sistema para la
-                            administración de bases de datos.
-                        </p>
+                <div class="proyectos proyectos-2">
+                    <article class="tarjeta proyecto revelar">
+                        <div class="proyecto-img">
+                            <img src="img/crud.jpg" alt="Pantalla principal del CRUD de empleados" loading="lazy">
+                            <span class="area" style="--color: var(--acento)">Software</span>
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <p class="materia">Desarrollo de Sistemas II</p>
+                            <h3>CRUD de empleados</h3>
+                            <p class="desc">Aplicación de escritorio para dar de alta, consultar, modificar y eliminar empleados. Guarda los datos en un archivo CSV, separa el código en capas tipo MVC y valida lo que captura el usuario.</p>
+                            <div class="etiquetas"><span>Java</span><span>Swing</span><span>CSV</span><span>MVC</span></div>
+                            <a class="enlace" href="https://github.com/luisfdo77/crud-empleados-java-swing" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
+                    </article>
 
-                        <p class="pendiente">
-                            Pendiente: agregar el enlace al repositorio
-                            y las tecnologías específicas utilizadas.
-                        </p>
+                    <article class="tarjeta proyecto revelar">
+                        <div class="proyecto-img">
+                            <img src="img/cine.jpg" alt="Menú principal del sistema de cine" loading="lazy">
+                            <span class="area" style="--color: var(--acento)">Software</span>
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <p class="materia">Desarrollo de Sistemas III</p>
+                            <h3>Sistema de administración de un cine</h3>
+                            <p class="desc">Diez módulos (clientes, películas, salas, funciones, venta de boletos y más) conectados a una base de datos en SQL Server con tablas relacionadas por claves primarias y foráneas.</p>
+                            <div class="etiquetas"><span>C#</span><span>WinForms</span><span>SQL Server</span><span>ADO.NET</span></div>
+                            <a class="enlace" href="https://github.com/luisfdo77/sistema-cine-csharp" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -355,59 +469,228 @@
 
         <section id="blog">
             <div class="contenedor">
-                <h2>Blog técnico</h2>
-                <p class="introduccion">
-                    Documentación de proyectos que requieren
-                    explicar el problema, la solución y sus resultados.
-                </p>
+                <div class="seccion-titulo revelar">
+                    <span class="kicker">// 03 · blog</span>
+                    <h2>Blog técnico</h2>
+                    <p>Proyectos que no se pueden subir a un repositorio: bases de datos, redes y servidores. Cada entrada explica el problema, la solución y el resultado.</p>
+                </div>
+                <div class="pestanas revelar" role="tablist">
+                    <button class="filtro pestana activo" data-entrada="blog-scpc">SCPC</button>
+                    <button class="filtro pestana" data-entrada="blog-red">Red con VLANs</button>
+                    <button class="filtro pestana" data-entrada="blog-apache">Apache y SSH</button>
+                    <button class="filtro pestana" data-entrada="blog-dominio">Dominio y DHCP</button>
+                </div>
 
-                <article class="tarjeta">
-                    <h3>Actualización de un sistema para administrar bases de datos</h3>
-
-                    <h4>1. Descripción</h4>
-                    <p>
-                        Documentar el sistema original, su propósito
-                        y el alcance de la actualización realizada.
-                    </p>
-
-                    <h4>2. Requerimientos del cliente</h4>
-                    <p>
-                        Registrar las necesidades y condiciones
-                        solicitadas para el sistema.
-                    </p>
-
-                    <h4>3. Diseño de la solución</h4>
-                    <p>
-                        Explicar la estructura propuesta, las decisiones
-                        técnicas y el diseño de la base de datos.
-                    </p>
-
-                    <h4>4. Implementación de la solución</h4>
-                    <p>
-                        Describir los cambios realizados, las
-                        herramientas utilizadas y las pruebas efectuadas.
-                    </p>
-
-                    <h4>5. Resultado</h4>
-                    <p>
-                        Documentar los resultados comprobados,
-                        las pruebas y los objetivos alcanzados.
-                    </p>
-
-                    <p class="pendiente">
-                        Completar cada apartado con los datos reales
-                        del proyecto antes de entregar la actividad.
-                    </p>
+                <article class="tarjeta articulo entrada activa" id="blog-scpc">
+                    <div class="articulo-cabecera">
+                        <span class="etiqueta-estado">En desarrollo</span>
+                        <h3>Sistema de Control de Producción y Calidad (SCPC)</h3>
+                        <p>Base de Datos I · Modelo E-R y PostgreSQL</p>
+                        <div class="galeria">
+                            <figure><img src="img/scpc-erd.jpg" alt="Diagrama entidad-relación del SCPC" loading="lazy"><figcaption>Diagrama entidad-relación del SCPC</figcaption></figure>
+                        </div>
+                    </div>
+                    <ol class="pasos">
+                            <li><h4>Descripción</h4><p>Base de datos para registrar la producción y la calidad de una planta automotriz. Toma como caso de estudio una planta de interiores automotrices en Hermosillo; los datos de ejemplo son ficticios.</p></li>
+                            <li><h4>Requerimientos del cliente</h4><p>Administrar catálogos (clientes, números de parte, moldes, líneas, empleados y tipos de defecto); programar órdenes de producción; capturar por turno las piezas buenas, el scrap y el tiempo muerto; registrar inspecciones de calidad, y generar informes de avance, scrap, Pareto de defectos y trazabilidad.</p></li>
+                            <li><h4>¿Cómo se diseñó la solución?</h4><p>A partir de los requisitos y las reglas de negocio se hizo un diagrama entidad-relación en notación de Chen con 10 entidades. Se convirtió en 15 tablas (10 de entidades y 5 de relaciones de muchos a muchos) y se verificó la tercera forma normal. Los tres procesos de negocio se definieron como transacciones.</p></li>
+                            <li><h4>¿Cómo se implementó la solución?</h4><p>En curso. La siguiente parte es crear las tablas, claves y transacciones en PostgreSQL, y después una aplicación de escritorio en Java con Swing para capturar y consultar la información.</p></li>
+                            <li><h4>¿Cuál fue el resultado?</h4><p>Documento de diseño terminado y entregado: requisitos, diagrama entidad-relación, esquema relacional y verificación de la 3FN. La implementación en PostgreSQL y la aplicación siguen en desarrollo.</p></li>
+                    </ol>
                 </article>
+
+                <article class="tarjeta articulo entrada" id="blog-red">
+                    <div class="articulo-cabecera">
+                        <span class="etiqueta-estado ok">Terminado</span>
+                        <h3>Red corporativa con VLANs y listas de acceso</h3>
+                        <p>Comunicación de Datos I · Cisco Packet Tracer</p>
+                        <div class="galeria">
+                            <figure><img src="img/red-acl.jpg" alt="Lista de acceso configurada en el router" loading="lazy"><figcaption>Lista de acceso configurada en el router</figcaption></figure>
+                            <figure><img src="img/red-bloqueo.jpg" alt="Ping de Ventas a Ingeniería bloqueado" loading="lazy"><figcaption>Ping de Ventas a Ingeniería bloqueado</figcaption></figure>
+                        </div>
+                    </div>
+                    <ol class="pasos">
+                            <li><h4>Descripción</h4><p>Red de una empresa ficticia, TechNova Sonora, con tres departamentos y un servidor corporativo, simulada en Cisco Packet Tracer.</p></li>
+                            <li><h4>Requerimientos del cliente</h4><p>Separar en redes distintas a Administración, Ventas, Ingeniería y Servidores; permitir la comunicación entre departamentos; ofrecer DNS y una página web accesible como www.technova.com.mx; impedir que Ventas entre a Ingeniería y bloquear el acceso por Telnet al servidor, que está a 200 m.</p></li>
+                            <li><h4>¿Cómo se diseñó la solución?</h4><p>Router Cisco 2911, switch 2960, seis computadoras y un servidor. UTP Cat6 para los equipos y fibra óptica para el servidor. Cuatro VLANs (10, 20, 30 y 40), cada una con su red 192.168.X.0/24 y su puerta de enlace, y un plan de direcciones IP por equipo.</p></li>
+                            <li><h4>¿Cómo se implementó la solución?</h4><p>VLANs y puertos de acceso en el switch, enlace troncal 802.1Q hacia el router, subinterfaces en el router para el enrutamiento entre VLANs (router-on-a-stick), servicios DNS y HTTP en el servidor, y la lista de acceso extendida <code>ACL_TECHNOVA</code>.</p></li>
+                            <li><h4>¿Cuál fue el resultado?</h4><p>La red pasó las 15 pruebas: pings permitidos entre departamentos, bloqueo de Ventas a Ingeniería, resolución del dominio, acceso a la página web desde Ventas e Ingeniería, y Telnet bloqueado.</p></li>
+                    </ol>
+                </article>
+
+                <article class="tarjeta articulo entrada" id="blog-apache">
+                    <div class="articulo-cabecera">
+                        <span class="etiqueta-estado ok">Terminado</span>
+                        <h3>Servidor web Apache y administración por SSH</h3>
+                        <p>Servidores I · Práctica 5 · Ubuntu Server</p>
+                        <div class="galeria">
+                            <figure><img src="img/apache-ssh.jpg" alt="Sesión SSH en Ubuntu Server desde PowerShell" loading="lazy"><figcaption>Sesión SSH en Ubuntu Server desde PowerShell</figcaption></figure>
+                            <figure><img src="img/apache-web.jpg" alt="Página personalizada servida por Apache" loading="lazy"><figcaption>Página personalizada servida por Apache</figcaption></figure>
+                        </div>
+                    </div>
+                    <ol class="pasos">
+                            <li><h4>Descripción</h4><p>Servidor web en una máquina virtual con Ubuntu Server, administrado a distancia desde otra computadora.</p></li>
+                            <li><h4>Requerimientos del cliente</h4><p>Instalar un servidor web, que la página se pueda abrir desde el navegador de otra computadora, administrar el servidor de forma remota y publicar una página propia.</p></li>
+                            <li><h4>¿Cómo se diseñó la solución?</h4><p>Ubuntu Server con Apache2, accesible por la IP del servidor en la red. La administración se hace por SSH desde PowerShell, y antes de reemplazar la página original se guarda un respaldo.</p></li>
+                            <li><h4>¿Cómo se implementó la solución?</h4><p>Instalación con <code>apt install apache2</code>, control del servicio con <code>systemctl</code> (status, stop, start, is-enabled), IP con <code>ip a</code>, conexión con <code>ssh</code>, respaldo con <code>mv</code> y nueva página con <code>nano</code>. Al final, apagado con <code>sudo poweroff</code>.</p></li>
+                            <li><h4>¿Cuál fue el resultado?</h4><p>La página personalizada se ve en el navegador, el servicio arranca solo al encender el servidor y todo el mantenimiento se puede hacer por SSH.</p></li>
+                    </ol>
+                </article>
+
+                <article class="tarjeta articulo entrada" id="blog-dominio">
+                    <div class="articulo-cabecera">
+                        <span class="etiqueta-estado ok">Terminado</span>
+                        <h3>Servidor de dominio con DHCP y Active Directory</h3>
+                        <p>Servidores I · Práctica 11 · Windows Server 2022</p>
+                        <div class="galeria">
+                            <figure><img src="img/dhcp.jpg" alt="Consola DHCP con el rango y sus opciones" loading="lazy"><figcaption>Consola DHCP con el rango y sus opciones</figcaption></figure>
+                            <figure><img src="img/dominio.jpg" alt="Unión del cliente al dominio" loading="lazy"><figcaption>Unión del cliente al dominio</figcaption></figure>
+                        </div>
+                    </div>
+                    <ol class="pasos">
+                            <li><h4>Descripción</h4><p>Controlador del dominio lopezrobles.local en Windows Server 2022 con un cliente Windows 11 Pro, ambos en máquinas virtuales.</p></li>
+                            <li><h4>Requerimientos del cliente</h4><p>Entregar direcciones IP de forma automática, dar una IP fija al cliente, organizar usuarios y grupos en un solo lugar y que el cliente inicie sesión con cuentas del dominio.</p></li>
+                            <li><h4>¿Cómo se diseñó la solución?</h4><p>Red 192.168.10.0/24 con el servidor en 192.168.10.10. Rango DHCP 192.168.10.20–200 con puerta de enlace, DNS y dominio, y una reserva para el cliente. En Active Directory, una unidad organizativa Laboratorio con Alumnos, Docentes, Grupos y Equipos.</p></li>
+                            <li><h4>¿Cómo se implementó la solución?</h4><p>Instalación y autorización del DHCP, creación del rango y la reserva, y desactivación del DHCP de la red virtual para que no hubiera dos. Usuarios con <code>New-ADUser</code> y grupos de seguridad. Revisión del cliente con <code>nltest</code> y <code>w32tm</code>, y unión al dominio desde <code>sysdm.cpl</code>.</p></li>
+                            <li><h4>¿Cuál fue el resultado?</h4><p>El cliente recibe su IP reservada y el DNS del servidor, quedó unido al dominio y permite iniciar sesión con los usuarios creados en Active Directory.</p></li>
+                    </ol>
+                </article>
+            </div>
+        </section>
+
+        <section id="habilidades">
+            <div class="contenedor">
+                <div class="seccion-titulo revelar">
+                    <span class="kicker">// 04 · habilidades</span>
+                    <h2>Habilidades</h2>
+                    <p>Tecnologías que he usado en mi formación y en mis proyectos, y las habilidades sociales que aplico al trabajar.</p>
+                </div>
+
+                <div class="destacadas revelar">
+                    <span>Las que más he usado:</span>
+                    <span class="chip-top">Java</span><span class="chip-top">C#</span><span class="chip-top">SQL</span><span class="chip-top">Windows Server</span>
+                </div>
+
+                <div class="grupos">
+                    <article class="tarjeta grupo revelar" style="--color: var(--acento)">
+                        <h3>Programación</h3>
+                        <div class="chips"><span class="chip">Java</span><span class="chip">Java Swing</span><span class="chip">C#</span><span class="chip">Windows Forms</span><span class="chip">ADO.NET</span></div>
+                    </article>
+                    <article class="tarjeta grupo revelar" style="--color: var(--acento-2)">
+                        <h3>Bases de datos</h3>
+                        <div class="chips"><span class="chip">SQL</span><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">Modelo entidad-relación</span><span class="chip">Normalización (3FN)</span></div>
+                    </article>
+                    <article class="tarjeta grupo revelar" style="--color: var(--ambar)">
+                        <h3>Servidores y sistemas</h3>
+                        <div class="chips"><span class="chip">Windows Server 2022</span><span class="chip">Active Directory</span><span class="chip">DHCP</span><span class="chip">Ubuntu Server</span><span class="chip">Apache</span><span class="chip">SSH</span><span class="chip">PowerShell</span></div>
+                    </article>
+                    <article class="tarjeta grupo revelar" style="--color: var(--rosa)">
+                        <h3>Redes</h3>
+                        <div class="chips"><span class="chip">Cisco Packet Tracer</span><span class="chip">VLANs</span><span class="chip">802.1Q</span><span class="chip">ACL</span><span class="chip">DNS</span></div>
+                    </article>
+                    <article class="tarjeta grupo revelar" style="--color: #8fd3ff">
+                        <h3>Herramientas</h3>
+                        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">IntelliJ IDEA</span><span class="chip">Visual Studio</span><span class="chip">draw.io</span></div>
+                    </article>
+                    <article class="tarjeta grupo revelar" style="--color: #b48cff">
+                        <h3>Virtualización</h3>
+                        <div class="chips"><span class="chip">Máquinas virtuales</span><span class="chip">Parallels Desktop</span></div>
+                    </article>
+                </div>
+
+                <h3 class="subtitulo revelar">Habilidades sociales</h3>
+                <div class="sociales">
+                    <article class="tarjeta social revelar"><h3>Liderazgo de equipos</h3><p>Coordinar a un equipo, repartir el trabajo y dar seguimiento hasta cerrar los pendientes.</p></article>
+                    <article class="tarjeta social revelar"><h3>Comunicación en español e inglés</h3><p>Explicar temas técnicos de forma clara, por escrito y en persona, en los dos idiomas.</p></article>
+                    <article class="tarjeta social revelar"><h3>Solución de problemas</h3><p>Buscar la causa de una falla, probar opciones y verificar que la solución funcione.</p></article>
+                    <article class="tarjeta social revelar"><h3>Trabajo en equipo</h3><p>Colaborar con otras personas y áreas para sacar adelante un proyecto en común.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="educacion">
+            <div class="contenedor">
+                <div class="seccion-titulo revelar">
+                    <span class="kicker">// 05 · educación</span>
+                    <h2>Educación</h2>
+                    <p>Formación académica en ingeniería y sistemas.</p>
+                </div>
+                <div class="linea">
+                    <article class="tarjeta revelar">
+                        <span class="etiqueta-estado">En curso</span>
+                        <h3>Ingeniería en Sistemas de Información</h3>
+                        <p>Formación relacionada con sistemas de información y tecnologías computacionales.</p>
+                    </article>
+                    <article class="tarjeta revelar">
+                        <h3>Ingeniería Industrial y de Sistemas</h3>
+                        <p>Formación orientada a sistemas, procesos y operaciones industriales.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <div class="contenedor">
+                <div class="tarjeta contacto revelar">
+                    <span class="kicker">// 06 · contacto</span>
+                    <h2>¿Trabajamos juntos?</h2>
+                    <p>Si buscas a alguien que entienda la planta y los sistemas, escríbeme. Respondo por correo o LinkedIn.</p>
+                    <div class="acciones">
+                        <a class="boton boton-primario" href="mailto:fdo.buho@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Enviar correo</a>
+                        <a class="boton boton-secundario" href="https://www.linkedin.com/in/fdolopez/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn</a>
+                    </div>
+                    <span class="correo">fdo.buho@gmail.com</span>
+                </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="contenedor">
-            <p>Luis Fernando López Robles · Portafolio profesional</p>
-            <p>GitHub Pages</p>
+        <div class="contenedor pie">
+            <p>© 2026 Luis Fernando López Robles · Hermosillo, Sonora</p>
+            <div style="display:flex;gap:22px;flex-wrap:wrap">
+                <a href="mailto:fdo.buho@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> fdo.buho@gmail.com</a>
+                <a href="https://www.linkedin.com/in/fdolopez/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn</a>
+                <a href="https://github.com/luisfdo77" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                        GitHub
+                    </a>
+            </div>
         </div>
     </footer>
+
+    <script>
+        const pestanas = document.querySelectorAll('.pestana');
+        pestanas.forEach(boton => {
+            boton.addEventListener('click', () => {
+                pestanas.forEach(b => b.classList.remove('activo'));
+                boton.classList.add('activo');
+                document.querySelectorAll('.entrada').forEach(e => {
+                    e.classList.toggle('activa', e.id === boton.dataset.entrada);
+                    e.classList.add('visible');
+                });
+            });
+        });
+
+        const elementos = document.querySelectorAll('.revelar');
+        if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(entradas => {
+                entradas.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+                });
+            }, { threshold: 0.12 });
+            elementos.forEach(el => obs.observe(el));
+        } else {
+            elementos.forEach(el => el.classList.add('visible'));
+        }
+
+        const enlaces = document.querySelectorAll('.menu a');
+        const secciones = [...enlaces].map(a => document.querySelector(a.getAttribute('href')));
+        window.addEventListener('scroll', () => {
+            let actual = null;
+            secciones.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) actual = i; });
+            enlaces.forEach((a, i) => a.classList.toggle('activo', i === actual));
+        }, { passive: true });
+    </script>
 </body>
 </html>
